@@ -1,0 +1,87 @@
+type Query {
+  device(id: ID!): Device
+  devices: [Device!]!
+  data(id: ID!): Data
+  dataByDevice(deviceId: ID!, limit: Int): [Data!]!
+}
+
+type Mutation {
+  createDevice(input: DeviceInput!): Device!
+  createData(input: DataInput!): Data!
+}
+
+type DeviceConnection {
+  nodes: [Device!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+}
+
+input DeviceFilter {
+  nameContains: String
+  location: String
+  isActive: Boolean
+}
+
+type Device {
+  id: ID!
+  name: String!
+  location: String!
+  data: [Data!]!
+  status: DeviceStatus!
+  lastSeen: Int!
+  isActive: Boolean!
+}
+
+type Data {
+  id: ID!
+  deviceId: ID!
+  device: Device!
+  timestamp: Int!
+  
+  # Weather measurements
+  windSpeed: Float!
+  icing: Boolean!
+  humidity: Float!
+  airTemperature: Float!
+  asphaltTemperature: Float!
+  
+  # Location
+  latitude: Float!
+  longitude: Float!
+  
+  # System status
+  batteryLevel: Float!
+  signalStrength: Int!
+  maintenanceNeeded: Boolean!
+  lastMaintenance: Int!
+  
+  otherData: String
+}
+
+input DeviceInput {
+  name: String!
+  location: String!
+}
+
+input DataInput {
+  deviceId: ID!
+  windSpeed: Float!
+  icing: Boolean!
+  humidity: Float!
+  airTemperature: Float!
+  asphaltTemperature: Float!
+  latitude: Float!
+  longitude: Float!
+  batteryLevel: Float!
+  signalStrength: Int!
+  maintenanceNeeded: Boolean!
+  lastMaintenance: Int!
+  otherData: String
+}
+
+enum DeviceStatus {
+  ONLINE
+  OFFLINE
+  MAINTENANCE
+  ERROR
+}

@@ -1,0 +1,52 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:15
+    container_name: asphaltino_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespass
+      POSTGRES_DB: asphalt_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    # networks:
+    #   - asphaltino_network
+
+  # app:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   container_name: asphaltino_app
+  #   environment:
+  #     DB_HOST: db
+  #     DB_PORT: 5432
+  #     DB_USER: postgres
+  #     DB_PASSWORD: postgrespass
+  #     DB_NAME: asphalt_db
+  #   ports:
+  #     - "8080:8080"
+  #   depends_on:
+  #     - db
+  #   networks:
+  #     - asphaltino_network
+  redis:
+    image: redis:6.2-alpine
+    container_name: asphaltino_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --requirepass redispass
+    # networks:
+    #   - asphaltino_network
+
+volumes:
+  db_data:
+  redis_data:
+
+# networks:
+  # asphaltino_network:
+  #   driver: bridge
